@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atrapa 8 corazones</title>
+    <meta
+      name="description"
+      content="Atrapa 8 corazones para desbloquear la pregunta final."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="floating-hearts" id="backgroundHearts" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="topbar">
+        <div class="brand" aria-hidden="true"></div>
+        <button
+          class="btn ghost audio-pill"
+          id="audioToggle"
+          aria-pressed="false"
+        >
+          🔇
+        </button>
+      </header>
+
+      <section class="screen screen--active" data-screen="game">
+        <div class="stack">
+          <div class="glass-block">
+            <h1>Atrapa 8 corazones para una sorpresa 💘</h1>
+            <p class="subtle">Tocalos antes de que caigan.</p>
+            <div class="gif-slot gif-slot--hero" aria-label="Gif decorativo">
+              <div
+                class="tenor-gif-embed"
+                data-postid="18233787496535725161"
+                data-share-method="host"
+                data-aspect-ratio="1"
+                data-width="100%"
+              >
+                <a
+                  href="https://tenor.com/view/mochi-cat-vans-gif-18233787496535725161"
+                >
+                  Mochi Cat GIF
+                </a>
+                from
+                <a href="https://tenor.com/search/mochi-gifs">Mochi GIFs</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress" id="progressHearts" aria-label="Progreso"></div>
+
+          <div class="game-area" id="gameArea" aria-live="polite">
+            <div class="start-overlay" id="startOverlay">
+              <button class="btn primary" id="startBtn">Iniciar</button>
+              <p class="subtle">Toca la pantalla para empezar</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="proposal">
+        <div class="stack airy">
+          <div class="badge">Nivel desbloqueado</div>
+          <div class="glass-block proposal-panel proposal-panel--premium">
+            <div class="proposal-stack">
+              <div class="proposal-head">
+                <h2>
+                  Ya lo desbloqueaste…
+                  <span class="emoji" aria-hidden="true">🥺</span>
+                </h2>
+                <span class="cat-icon" aria-hidden="true">🐱</span>
+              </div>
+              <div class="proposal-media" aria-label="Gif de sorpresa">
+                <div class="gif-slot">
+                  <div
+                    class="tenor-gif-embed"
+                    data-postid="17644291"
+                    data-share-method="host"
+                    data-aspect-ratio="1.23552"
+                    data-width="100%"
+                  >
+                    <a href="https://tenor.com/view/cute-love-hearts-stitch-liam-gif-17644291">
+                      Cute Love GIF
+                    </a>
+                    from <a href="https://tenor.com/search/cute-gifs">Cute GIFs</a>
+                  </div>
+                </div>
+              </div>
+              <p class="proposal-message">
+                Me encanta lo nuestro, porque no es perfecto, pero si es real.
+                Contigo me siento comodo, libre, y feliz. A veces me da risa
+                porque hasta en mis dias raros, tu logras sacarme una sonrisa.
+                Gracias por existir en mi vida. Te amo con calma, con ganas y
+                con todo. 🫶❤️
+              </p>
+              <p class="question proposal-question">¿Quieres ser mi San Valentin?</p>
+              <p class="subtle proposal-subtext" id="messageShort">
+                Eres mi persona favorita.
+              </p>
+              <div class="actions proposal-actions">
+                <button class="btn primary" id="yesBtn">Si 💘</button>
+                <button class="btn ghost" id="noBtn">No 🙈</button>
+              </div>
+              <button class="btn ghost gallery-cta proposal-cta" id="openGalleryBtn">
+                Presiona el boton para ver lo que mas amo ✨
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="confirm">
+        <div class="stack airy confirm">
+          <div class="heart-rain" id="heartRain" aria-hidden="true"></div>
+          <div class="glass-block">
+            <h2>San Valentin 2026: tu y yo 💘</h2>
+            <p id="messageFinal">Te amo. Gracias por este momento.</p>
+          </div>
+
+          <div class="photo-card">
+            <h3 class="photo-title">Nuestra Foto 💞</h3>
+            <div class="photo-frame">
+              <img
+                src="assets/images/f1.jpeg"
+                alt="Nuestra foto"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="tree-stage is-hidden" id="treeStage">
+            <h3 class="tree-title">Nuestro Árbol 💘</h3>
+            <div class="tree-scene" id="treeScene">
+              <svg
+                class="tree-svg"
+                viewBox="0 0 520 380"
+                role="img"
+                aria-label="Arbol animado"
+              >
+                <defs>
+                  <linearGradient id="trunkGrad" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#8b5a46" />
+                    <stop offset="100%" stop-color="#6e3f31" />
+                  </linearGradient>
+                  <linearGradient id="leafGrad" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#ff9ab0" />
+                    <stop offset="100%" stop-color="#ff4b6b" />
+                  </linearGradient>
+                  <radialGradient id="flowerGrad" cx="0.5" cy="0.5" r="0.6">
+                    <stop offset="0%" stop-color="#ffe3ea" />
+                    <stop offset="100%" stop-color="#f6a8bb" />
+                  </radialGradient>
+                  <path
+                    id="leaf"
+                    d="M6 0 C2 0 0 3 0 6 C0 9 3 12 6 12 C9 12 12 9 12 6 C12 3 10 0 6 0 Z"
+                  />
+                  <path
+                    id="leafHeart"
+                    d="M6 2 C4 -1 0 -1 0 3 C0 6 3 9 6 12 C9 9 12 6 12 3 C12 -1 8 -1 6 2 Z"
+                  />
+                  <g id="flower">
+                    <circle class="petal" cx="0" cy="-4" r="4" />
+                    <circle class="petal" cx="4" cy="0" r="4" />
+                    <circle class="petal" cx="0" cy="4" r="4" />
+                    <circle class="petal" cx="-4" cy="0" r="4" />
+                    <circle class="center" cx="0" cy="0" r="2.2" />
+                  </g>
+                </defs>
+                <g class="tree-sway">
+                  <g class="tree-draw">
+                    <path
+                      class="tree-root"
+                      d="M260 300 C250 312 228 322 200 330"
+                    />
+                    <path
+                      class="tree-root"
+                      d="M260 300 C270 314 296 328 324 334"
+                    />
+                    <path
+                      class="tree-root"
+                      d="M260 300 C260 320 260 340 260 360"
+                    />
+
+                    <path
+                      class="tree-trunk"
+                      d="M260 300 C258 250 258 220 260 160"
+                    />
+
+                    <path
+                      class="tree-branch"
+                      d="M260 225 C225 210 200 190 180 168"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M260 215 C295 200 320 182 340 158"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M260 245 C230 235 210 220 195 205"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M260 240 C290 230 315 214 332 198"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M260 190 C235 170 210 150 190 128"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M260 185 C285 168 310 148 330 128"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M260 170 C250 150 232 132 212 120"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M260 170 C270 150 288 132 308 118"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M260 140 C245 120 228 108 210 96"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M260 140 C280 120 300 108 318 96"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M230 210 C212 198 196 182 182 168"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M290 210 C308 198 324 182 338 168"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M240 160 C220 150 200 138 186 122"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M280 160 C300 150 320 138 334 122"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M260 120 C245 105 230 96 214 88"
+                    />
+                    <path
+                      class="tree-branch"
+                      d="M260 120 C275 105 292 96 308 88"
+                    />
+                  </g>
+
+                  <g class="tree-foliage">
+                    <g class="leaf-cluster">
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 0s"
+                        transform="translate(170 140) scale(1.2)"
+                      />
+                    <g class="leaf-back">
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 11s"
+                        transform="translate(120 120) scale(1.35)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 11.1s"
+                        transform="translate(150 98) scale(1.25)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 11.2s"
+                        transform="translate(185 86) scale(1.3)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 11.3s"
+                        transform="translate(230 82) scale(1.35)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 11.4s"
+                        transform="translate(275 92) scale(1.3)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 11.5s"
+                        transform="translate(315 112) scale(1.25)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 11.6s"
+                        transform="translate(340 145) scale(1.2)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 11.7s"
+                        transform="translate(330 185) scale(1.2)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 11.8s"
+                        transform="translate(300 215) scale(1.15)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 11.9s"
+                        transform="translate(260 235) scale(1.15)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 12s"
+                        transform="translate(220 245) scale(1.15)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 12.1s"
+                        transform="translate(180 240) scale(1.1)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 12.2s"
+                        transform="translate(145 220) scale(1.1)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--soft"
+                        href="#leafHeart"
+                        style="--delay: 12.3s"
+                        transform="translate(120 190) scale(1.1)"
+                      />
+                    </g>
+
+                    <g class="leaf-front">
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 12.6s"
+                        transform="translate(150 120) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 12.7s"
+                        transform="translate(175 104) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 12.8s"
+                        transform="translate(205 96) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 12.9s"
+                        transform="translate(235 98) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 13s"
+                        transform="translate(260 110) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 13.1s"
+                        transform="translate(285 128) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 13.2s"
+                        transform="translate(305 150) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 13.3s"
+                        transform="translate(310 178) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 13.4s"
+                        transform="translate(295 205) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 13.5s"
+                        transform="translate(270 225) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 13.6s"
+                        transform="translate(235 235) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 13.7s"
+                        transform="translate(200 232) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 13.8s"
+                        transform="translate(170 220) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 13.9s"
+                        transform="translate(145 200) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 14s"
+                        transform="translate(130 175) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 14.1s"
+                        transform="translate(130 145) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 14.2s"
+                        transform="translate(150 98) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 14.3s"
+                        transform="translate(185 80) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 14.4s"
+                        transform="translate(220 76) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 14.5s"
+                        transform="translate(255 82) scale(1.05)"
+                      />
+                    </g>
+
+                    <g class="leaf-front">
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 14.6s"
+                        transform="translate(285 92) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 14.7s"
+                        transform="translate(320 110) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 14.8s"
+                        transform="translate(345 135) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 14.9s"
+                        transform="translate(350 170) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 15s"
+                        transform="translate(335 205) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 15.1s"
+                        transform="translate(305 235) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 15.2s"
+                        transform="translate(270 255) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 15.3s"
+                        transform="translate(230 265) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 15.4s"
+                        transform="translate(190 265) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 15.5s"
+                        transform="translate(150 250) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 15.6s"
+                        transform="translate(120 225) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 15.7s"
+                        transform="translate(100 195) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 15.8s"
+                        transform="translate(95 160) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 15.9s"
+                        transform="translate(105 130) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 16s"
+                        transform="translate(125 105) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 16.1s"
+                        transform="translate(155 85) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 16.2s"
+                        transform="translate(190 68) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 16.3s"
+                        transform="translate(225 60) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 16.4s"
+                        transform="translate(265 64) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart leaf-heart--bright"
+                        href="#leafHeart"
+                        style="--delay: 16.5s"
+                        transform="translate(305 75) scale(1.05)"
+                      />
+                    </g>
+
+                    <g class="leaf-extra">
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 16.6s" transform="translate(140 140) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 16.7s" transform="translate(160 122) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 16.8s" transform="translate(185 110) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 16.9s" transform="translate(210 104) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 17s" transform="translate(235 108) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 17.1s" transform="translate(260 118) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 17.2s" transform="translate(282 132) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 17.3s" transform="translate(300 150) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 17.4s" transform="translate(305 170) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 17.5s" transform="translate(295 190) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 17.6s" transform="translate(275 205) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 17.7s" transform="translate(250 215) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 17.8s" transform="translate(225 220) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 17.9s" transform="translate(200 218) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 18s" transform="translate(175 210) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 18.1s" transform="translate(155 198) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 18.2s" transform="translate(142 180) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 18.3s" transform="translate(138 160) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 18.4s" transform="translate(148 118) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 18.5s" transform="translate(170 98) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 18.6s" transform="translate(195 88) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 18.7s" transform="translate(220 86) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 18.8s" transform="translate(245 92) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 18.9s" transform="translate(270 102) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 19s" transform="translate(292 118) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 19.1s" transform="translate(310 138) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 19.2s" transform="translate(318 160) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 19.3s" transform="translate(315 182) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 19.4s" transform="translate(302 204) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 19.5s" transform="translate(280 222) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 19.6s" transform="translate(255 232) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 19.7s" transform="translate(230 238) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 19.8s" transform="translate(205 236) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 19.9s" transform="translate(180 228) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 20s" transform="translate(160 214) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 20.1s" transform="translate(145 196) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 20.2s" transform="translate(140 175) scale(1)" />
+                      <use class="leaf-heart" href="#leafHeart" style="--delay: 20.3s" transform="translate(148 152) scale(1)" />
+                    </g>
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                      <use class="flower" href="#flower" transform="translate(175 220) scale(0.85)" />
+                      <use class="flower" href="#flower" transform="translate(275 220) scale(0.85)" />
+                      <use class="flower" href="#flower" transform="translate(140 200) scale(0.8)" />
+                      <use class="flower" href="#flower" transform="translate(320 200) scale(0.8)" />
+                      <use class="flower" href="#flower" transform="translate(205 180) scale(0.9)" />
+                      <use class="flower" href="#flower" transform="translate(260 182) scale(0.9)" />
+                      <use class="flower" href="#flower" transform="translate(240 90) scale(0.8)" />
+                      <use class="flower" href="#flower" transform="translate(200 92) scale(0.8)" />
+                        style="--delay: 0.1s"
+                        transform="translate(190 120) scale(1.15)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 0.2s"
+                        transform="translate(210 110) scale(1.2)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 0.3s"
+                        transform="translate(235 102) scale(1.1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 0.4s"
+                        transform="translate(260 108) scale(1.25)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 0.5s"
+                        transform="translate(285 122) scale(1.15)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 0.6s"
+                        transform="translate(310 140) scale(1.1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 0.7s"
+                        transform="translate(320 168) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 0.8s"
+                        transform="translate(305 190) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 0.9s"
+                        transform="translate(280 205) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 1s"
+                        transform="translate(255 214) scale(1.1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 1.1s"
+                        transform="translate(230 220) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 1.2s"
+                        transform="translate(205 216) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 1.3s"
+                        transform="translate(180 205) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 1.4s"
+                        transform="translate(160 190) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 1.5s"
+                        transform="translate(150 168) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 1.6s"
+                        transform="translate(155 145) scale(1.1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 1.7s"
+                        transform="translate(180 128) scale(1.15)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 1.8s"
+                        transform="translate(205 100) scale(1.15)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 1.9s"
+                        transform="translate(235 88) scale(1.1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 2s"
+                        transform="translate(265 92) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 2.1s"
+                        transform="translate(295 108) scale(1.1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 2.2s"
+                        transform="translate(135 175) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 2.3s"
+                        transform="translate(135 150) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 2.4s"
+                        transform="translate(150 122) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 2.5s"
+                        transform="translate(175 106) scale(1.1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 2.6s"
+                        transform="translate(210 86) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 2.7s"
+                        transform="translate(250 80) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 2.8s"
+                        transform="translate(285 86) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 2.9s"
+                        transform="translate(318 112) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 3s"
+                        transform="translate(335 138) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 3.1s"
+                        transform="translate(330 170) scale(0.85)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 3.2s"
+                        transform="translate(310 198) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 3.3s"
+                        transform="translate(280 220) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 3.4s"
+                        transform="translate(245 230) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 3.5s"
+                        transform="translate(210 232) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 3.6s"
+                        transform="translate(180 228) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 3.7s"
+                        transform="translate(150 212) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 3.8s"
+                        transform="translate(132 192) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 3.9s"
+                        transform="translate(125 165) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 4s"
+                        transform="translate(140 115) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 4.1s"
+                        transform="translate(160 95) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 4.2s"
+                        transform="translate(190 80) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 4.3s"
+                        transform="translate(220 72) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 4.4s"
+                        transform="translate(255 74) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 4.5s"
+                        transform="translate(285 82) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 4.6s"
+                        transform="translate(310 95) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 4.7s"
+                        transform="translate(340 120) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 4.8s"
+                        transform="translate(350 150) scale(0.85)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 4.9s"
+                        transform="translate(340 180) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 5s"
+                        transform="translate(320 205) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 5.1s"
+                        transform="translate(295 225) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 5.2s"
+                        transform="translate(265 238) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 5.3s"
+                        transform="translate(230 245) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 5.4s"
+                        transform="translate(195 244) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 5.5s"
+                        transform="translate(165 235) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 5.6s"
+                        transform="translate(138 220) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 5.7s"
+                        transform="translate(120 198) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 5.8s"
+                        transform="translate(110 170) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 5.9s"
+                        transform="translate(118 140) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 6s"
+                        transform="translate(130 112) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 6.1s"
+                        transform="translate(155 92) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 6.2s"
+                        transform="translate(185 76) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 6.3s"
+                        transform="translate(220 64) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 6.4s"
+                        transform="translate(258 64) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 6.5s"
+                        transform="translate(295 70) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 6.6s"
+                        transform="translate(328 90) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 6.7s"
+                        transform="translate(350 110) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 6.8s"
+                        transform="translate(365 140) scale(0.85)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 6.9s"
+                        transform="translate(355 175) scale(0.85)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 7s"
+                        transform="translate(335 210) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 7.1s"
+                        transform="translate(305 235) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 7.2s"
+                        transform="translate(270 250) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 7.3s"
+                        transform="translate(230 258) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 7.4s"
+                        transform="translate(190 258) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 7.5s"
+                        transform="translate(155 248) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 7.6s"
+                        transform="translate(125 230) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 7.7s"
+                        transform="translate(105 205) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 7.8s"
+                        transform="translate(95 175) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 7.9s"
+                        transform="translate(100 145) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 8s"
+                        transform="translate(110 118) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 8.1s"
+                        transform="translate(135 92) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 8.2s"
+                        transform="translate(170 70) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 8.3s"
+                        transform="translate(210 58) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 8.4s"
+                        transform="translate(250 58) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 8.5s"
+                        transform="translate(290 66) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 8.6s"
+                        transform="translate(325 82) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 8.7s"
+                        transform="translate(355 100) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 8.8s"
+                        transform="translate(372 130) scale(0.85)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 8.9s"
+                        transform="translate(370 165) scale(0.85)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 9s"
+                        transform="translate(350 205) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 9.1s"
+                        transform="translate(315 238) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 9.2s"
+                        transform="translate(275 260) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 9.3s"
+                        transform="translate(235 268) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 9.4s"
+                        transform="translate(195 268) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 9.5s"
+                        transform="translate(155 255) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 9.6s"
+                        transform="translate(120 235) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 9.7s"
+                        transform="translate(95 205) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 9.8s"
+                        transform="translate(85 170) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 9.9s"
+                        transform="translate(90 135) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 10s"
+                        transform="translate(105 105) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 10.1s"
+                        transform="translate(130 82) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 10.2s"
+                        transform="translate(165 62) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 10.3s"
+                        transform="translate(205 50) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 10.4s"
+                        transform="translate(250 50) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 10.5s"
+                        transform="translate(295 58) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 10.6s"
+                        transform="translate(330 72) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 10.7s"
+                        transform="translate(360 92) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 10.8s"
+                        transform="translate(380 125) scale(0.85)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 10.9s"
+                        transform="translate(375 165) scale(0.85)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 11s"
+                        transform="translate(350 210) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 11.1s"
+                        transform="translate(310 250) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 11.2s"
+                        transform="translate(265 270) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 11.3s"
+                        transform="translate(220 280) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 11.4s"
+                        transform="translate(175 275) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 11.5s"
+                        transform="translate(130 255) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 11.6s"
+                        transform="translate(95 225) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 11.7s"
+                        transform="translate(80 185) scale(0.9)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 11.8s"
+                        transform="translate(90 145) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 11.9s"
+                        transform="translate(110 110) scale(0.95)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 12s"
+                        transform="translate(145 80) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 12.1s"
+                        transform="translate(185 58) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 12.2s"
+                        transform="translate(230 48) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 12.3s"
+                        transform="translate(275 52) scale(1.05)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 12.4s"
+                        transform="translate(320 60) scale(1)"
+                      />
+                      <use
+                        class="leaf-heart"
+                        href="#leafHeart"
+                        style="--delay: 12.5s"
+                        transform="translate(360 82) scale(0.95)"
+                      />
+                    </g>
+
+                    <g class="flower-cluster">
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(190 140) scale(1.1)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(220 128) scale(1)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(250 122) scale(1.1)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(280 138) scale(1)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(300 160) scale(1)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(270 170) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(230 178) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(200 182) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(170 170) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(150 150) scale(1)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(170 120) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(210 105) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(245 98) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(280 104) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(310 128) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(135 160) scale(0.85)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(315 150) scale(0.85)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(240 200) scale(0.85)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(210 200) scale(0.85)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(180 200) scale(0.85)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(150 190) scale(0.85)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(300 190) scale(0.85)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(320 170) scale(0.8)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(130 140) scale(0.8)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(205 150) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(255 155) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(220 120) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(260 130) scale(0.9)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(300 150) scale(0.85)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(330 175) scale(0.8)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(120 175) scale(0.8)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(150 210) scale(0.8)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(310 210) scale(0.8)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(245 230) scale(0.85)"
+                      />
+                      <use
+                        class="flower"
+                        href="#flower"
+                        transform="translate(210 232) scale(0.85)"
+                      />
+                    </g>
+                  </g>
+
+                  <g class="tree-ornaments">
+                    <circle class="light" cx="170" cy="210" r="3" />
+                    <circle class="light" cx="200" cy="220" r="3" />
+                    <circle class="light" cx="230" cy="222" r="3" />
+                    <circle class="light" cx="260" cy="215" r="3" />
+                    <circle class="light" cx="290" cy="205" r="3" />
+                    <circle class="light" cx="320" cy="190" r="3" />
+                    <circle class="light" cx="140" cy="180" r="3" />
+                    <circle class="light" cx="150" cy="150" r="3" />
+                    <circle class="light" cx="190" cy="120" r="3" />
+                    <circle class="light" cx="230" cy="110" r="3" />
+                    <circle class="light" cx="270" cy="118" r="3" />
+                    <circle class="light" cx="310" cy="140" r="3" />
+                    <circle class="light" cx="335" cy="165" r="3" />
+                    <circle class="light" cx="120" cy="165" r="3" />
+                    <circle class="light" cx="210" cy="230" r="3" />
+                    <circle class="light" cx="260" cy="230" r="3" />
+                    <circle class="light" cx="360" cy="150" r="3" />
+                    <circle class="light" cx="95" cy="150" r="3" />
+                    <circle class="light" cx="140" cy="210" r="3" />
+                    <circle class="light" cx="300" cy="230" r="3" />
+                    <circle class="light" cx="240" cy="250" r="3" />
+
+                    <path
+                      class="heart-ornament"
+                      d="M205 230 C202 225 194 225 194 231 C194 236 200 241 205 245 C210 241 216 236 216 231 C216 225 208 225 205 230"
+                    />
+                    <path
+                      class="heart-ornament"
+                      d="M245 230 C242 225 234 225 234 231 C234 236 240 241 245 245 C250 241 256 236 256 231 C256 225 248 225 245 230"
+                    />
+                    <path
+                      class="heart-ornament"
+                      d="M165 205 C162 200 154 200 154 206 C154 211 160 216 165 220 C170 216 176 211 176 206 C176 200 168 200 165 205"
+                    />
+                    <path
+                      class="heart-ornament"
+                      d="M305 195 C302 190 294 190 294 196 C294 201 300 206 305 210 C310 206 316 201 316 196 C316 190 308 190 305 195"
+                    />
+                    <path
+                      class="heart-ornament"
+                      d="M220 210 C217 205 209 205 209 211 C209 216 215 221 220 225 C225 221 231 216 231 211 C231 205 223 205 220 210"
+                    />
+                    <path
+                      class="heart-ornament"
+                      d="M280 210 C277 205 269 205 269 211 C269 216 275 221 280 225 C285 221 291 216 291 211 C291 205 283 205 280 210"
+                    />
+                    <path
+                      class="heart-ornament"
+                      d="M135 188 C132 183 124 183 124 189 C124 194 130 199 135 203 C140 199 146 194 146 189 C146 183 138 183 135 188"
+                    />
+                    <path
+                      class="heart-ornament"
+                      d="M340 178 C337 173 329 173 329 179 C329 184 335 189 340 193 C345 189 351 184 351 179 C351 173 343 173 340 178"
+                    />
+                    <use class="heart-ornament" href="#leafHeart" transform="translate(150 210) scale(1.3)" />
+                    <use class="heart-ornament" href="#leafHeart" transform="translate(180 220) scale(1.25)" />
+                    <use class="heart-ornament" href="#leafHeart" transform="translate(210 228) scale(1.25)" />
+                    <use class="heart-ornament" href="#leafHeart" transform="translate(240 228) scale(1.25)" />
+                    <use class="heart-ornament" href="#leafHeart" transform="translate(270 220) scale(1.25)" />
+                    <use class="heart-ornament" href="#leafHeart" transform="translate(300 210) scale(1.25)" />
+                    <use class="heart-ornament" href="#leafHeart" transform="translate(330 200) scale(1.2)" />
+                    <use class="heart-ornament" href="#leafHeart" transform="translate(135 170) scale(1.2)" />
+                    <use class="heart-ornament" href="#leafHeart" transform="translate(165 155) scale(1.2)" />
+                    <use class="heart-ornament" href="#leafHeart" transform="translate(200 140) scale(1.2)" />
+                    <use class="heart-ornament" href="#leafHeart" transform="translate(245 140) scale(1.2)" />
+                    <use class="heart-ornament" href="#leafHeart" transform="translate(300 150) scale(1.2)" />
+                  </g>
+                </g>
+              </svg>
+              <span class="sparkle"></span>
+              <span class="sparkle"></span>
+              <span class="sparkle"></span>
+              <span class="sparkle"></span>
+              <span class="sparkle"></span>
+              <span class="sparkle"></span>
+            </div>
+            <p class="tree-caption">Nuestro amor crece 🌱</p>
+          </div>
+
+          <div class="love-banner" aria-label="Mensaje final">
+            <div class="love-banner__title">
+              <span class="love-banner__names">Ale<span class="amp">&amp;</span>Fra</span>
+              <span class="love-banner__heart" aria-hidden="true">💘</span>
+            </div>
+            <a
+              class="btn primary love-banner__btn"
+              href="https://wa.me/51944997905?text=Si!%20Quiero%20ser%20tu%20San%20Valentin.%0AElijo%20estar%20contigo%20hoy%20y%20siempre."
+              target="_blank"
+              rel="noopener"
+            >
+              Presioname
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Hecho con amor por <span id="nameMeFooter">Mi nombre</span>
+      </footer>
+    </main>
+
+    <div class="modal" id="noModal" aria-hidden="true">
+      <div class="modal-card">
+        <h3>¿Segura? 🥺</h3>
+        <p>Prometo que sera bonito.</p>
+        <button class="btn primary" id="modalBack">Volver</button>
+      </div>
+    </div>
+
+    <div class="modal gallery-modal" id="galleryModal" aria-hidden="true">
+      <div class="modal-card wide">
+        <button class="close-btn" id="closeGallery">✕</button>
+        <div
+          class="gif-grid gif-grid--sequence"
+          data-interval="4000"
+          aria-label="Tres gifs en modal"
+        >
+          <div class="gif-card">
+            <p class="gif-title">Tus Ojos</p>
+            <div class="gif-slot" aria-label="Gif Tus Ojos">
+              <div
+                class="tenor-gif-embed"
+                data-postid="4901152064190192596"
+                data-share-method="host"
+                data-aspect-ratio="1"
+                data-width="100%"
+              >
+                <a
+                  href="https://tenor.com/view/peach-loves-goma-peach-and-goma-peach-goma-grey-cat-gif-4901152064190192596"
+                >
+                  Peach Loves Goma Peach And Goma GIF
+                </a>
+                from
+                <a href="https://tenor.com/search/peach+loves+goma-gifs"
+                  >Peach Loves Goma GIFs</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="gif-card">
+            <p class="gif-title">Tu Manera de Tratarme</p>
+            <div class="gif-slot" aria-label="Gif Tu Manera de Tratarme">
+              <div
+                class="tenor-gif-embed"
+                data-postid="7720559233000690411"
+                data-share-method="host"
+                data-aspect-ratio="0.963855"
+                data-width="100%"
+              >
+                <a href="https://tenor.com/view/love-you-kiss-gif-7720559233000690411">
+                  Love You Kiss GIF
+                </a>
+                from
+                <a href="https://tenor.com/search/love+you-gifs">Love You GIFs</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="gif-card">
+            <p class="gif-title">Tu sonrisa</p>
+            <div class="gif-slot" aria-label="Gif Tu sonrisa">
+              <div
+                class="tenor-gif-embed"
+                data-postid="7882899598842933350"
+                data-share-method="host"
+                data-aspect-ratio="1.84444"
+                data-width="100%"
+              >
+                <a href="https://tenor.com/view/peach-and-goma-gif-7882899598842933350">
+                  Peach And Goma GIF
+                </a>
+                from
+                <a href="https://tenor.com/search/peach+and+goma-gifs">Peach And Goma GIFs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="gif-progress" aria-hidden="true">
+          <span class="gif-progress__bar"></span>
+        </div>
+      </div>
+    </div>
+
+    <audio id="bgMusic" preload="none" loop>
+      <source id="musicSource" src="assets/audio/music.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="popSound" preload="none">
+      <source src="assets/audio/pop.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script
+      type="text/javascript"
+      async
+      src="https://tenor.com/embed.js"
+    ></script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
